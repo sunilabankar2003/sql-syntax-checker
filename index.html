@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Syntax Checker</title>
+    <!-- Using Inter font for a clean, modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">SQL Checker</div>
+            <h1>Syntax Analyzer</h1>
+            <p>Validate your SQL queries instantly without a database connection.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <div class="label-row">
+                    <label for="sql-input">SQL Query</label>
+                    <span class="hint">Supports SELECT, FROM, WHERE, GROUP BY, HAVING</span>
+                </div>
+                <!-- Spellcheck false to avoid red squiggles from browser -->
+                <textarea id="sql-input" placeholder="SELECT name, age FROM students WHERE age > 20;"
+                    spellcheck="false"></textarea>
+                <div class="actions">
+                    <button id="validate-btn">Check Syntax</button>
+                    <button id="clear-btn" class="secondary">Clear</button>
+                </div>
+            </section>
+
+            <section id="output-section" class="output-section" style="display: none;">
+                <!-- Status Header (Success or Error) -->
+                <div id="status-header" class="status-header"></div>
+
+                <!-- Detailed Error Message -->
+                <div id="error-details" class="details-box"></div>
+
+                <!-- Suggestions -->
+                <div id="suggestion-box" class="suggestion-box"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Running in Pure JavaScript. No Regex. No Libraries.</p>
+        </footer>
+    </div>
+
+    <!-- Core Logic Scripts -->
+    <script src="Lexer/lexer_core.js"></script>
+    <script src="Lexer/lexer_rules.js"></script>
+    <script src="Parser/parser_core.js"></script>
+    <script src="Parser/parser_select.js"></script>
+    <script src="Parser/parser_insert.js"></script>
+    <script src="Parser/parser_update.js"></script>
+    <script src="Parser/parser_delete.js"></script>
+    <script src="Parser/parser_ddl.js"></script>
+    <script src="Parser/parser_expressions.js"></script>
+    <script src="SemanticAnalysis/semantic_analyzer.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
